@@ -2,6 +2,6 @@
 # Prefer `pip install .` / pipx; this file exists for source-checkout workflows.
 requests>=2.32,<3
 paramiko>=3.4,<6
-pysnmp>=7.1,<8
+pysnmp>=7.1.37,<8
 pycryptodome>=3.20,<5
 cryptography>=42,<52
