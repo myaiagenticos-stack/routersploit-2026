@@ -1,8 +1,11 @@
+.git/
 .idea/
-.travis/
-
-README.md
-LICENSE
-.travis.yml
+.venv/
+__pycache__/
 *.pyc
 *.log
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/

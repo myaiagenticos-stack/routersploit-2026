@@ -9,6 +9,10 @@ import ssl
 
 TIMEOUT = 8.0
 
+# RouterOS API default ports (MikroTik documentation)
+PORT = 8728
+SSL_PORT = 8729
+
 CONTEXT = ssl.create_default_context()
 CONTEXT.check_hostname = False
 CONTEXT.verify_mode = ssl.CERT_NONE
