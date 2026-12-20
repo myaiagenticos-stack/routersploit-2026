@@ -1,0 +1,92 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "routersploit"
+version = "3.6.0"
+description = "Exploitation Framework for Embedded Devices (2026 modernization of Threat9 RouterSploit)"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Threat9", email = "marcin@threat9.com" },
+]
+keywords = ["security", "embedded", "penetration-testing", "routers"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: System Administrators",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+    "Topic :: Utilities",
+]
+# Runtime dependencies. Ranges are intentionally bounded above so a future
+# breaking major release cannot silently break installs.
+# - pysnmp 7.x: the v3arch asyncio API (pysnmp.hlapi.v3arch.asyncio); the old
+#   pysnmp 4.4.x line pinned upstream does not work on modern Python.
+# telnet: own stdlib socket client (core/telnet/telnet_proto.py), no telnetlib.
+# - cryptography: imported directly by modules/exploits/generic/heartbleed.py
+#   (and required by paramiko).
+dependencies = [
+    "requests>=2.32,<3",
+    "paramiko>=3.4,<6",
+    "pysnmp>=7.1,<8",
+    "pycryptodome>=3.20,<5",
+    "cryptography>=42,<52",
+]
+
+[project.optional-dependencies]
+# Bluetooth Low Energy modules only. bluepy needs libglib2.0-dev and a
+# compiler on Linux and is unmaintained; it is NOT required for normal use.
+bluetooth = ["bluepy>=1.3; sys_platform == 'linux'"]
+dev = [
+    "pytest>=8,<9",
+    "pytest-xdist>=3.5,<4",
+    "ruff>=0.6,<1",
+    "flask>=3.0,<4",
+]
+
+[project.scripts]
+# routersploit.cli:main is provided by the 2026 agent/CLI layer. It must
+# implement: interactive shell (no args), `list --json`, `info <module> --json`,
+# `check <module> --target <ip> --json`, and `mcp` (stdio MCP server).
+# The legacy ./rsf.py launcher remains supported from a source checkout.
+routersploit = "routersploit.cli:main"
+rsf = "routersploit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/myaiagenticos-stack/routersploit-2026"
+Source = "https://github.com/myaiagenticos-stack/routersploit-2026"
+Issues = "https://github.com/myaiagenticos-stack/routersploit-2026/issues"
+
+[tool.setuptools.packages.find]
+include = ["routersploit*"]
+
+[tool.setuptools.package-data]
+# Wordlists, vendor OUI data and bundled SSH key resources must ship in wheels.
+"routersploit.resources.wordlists" = ["*.txt"]
+"routersploit.resources.vendors" = ["*.dat"]
+"routersploit.resources.ssh_keys" = ["*.json", "*.key"]
+"routersploit.resources" = ["**/*.txt", "**/*.dat", "**/*.json", "**/*.key"]
+"routersploit.core.fingerprint" = ["*.json"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+# Legacy codebase: enforce only correctness-critical rules in CI for now.
+# Widen deliberately, module by module, instead of reformatting everything.
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

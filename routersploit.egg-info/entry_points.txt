@@ -1,0 +1,3 @@
+[console_scripts]
+routersploit = routersploit.cli:main
+rsf = routersploit.cli:main

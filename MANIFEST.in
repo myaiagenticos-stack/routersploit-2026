@@ -1,0 +1,5 @@
+recursive-include routersploit/resources/ssh_keys *.json *.key
+recursive-include routersploit/resources/vendors *.dat
+recursive-include routersploit/resources/wordlists *.txt
+include routersploit/core/fingerprint/signatures.json
+include CVE-RESEARCH.md NOTICE.md AUDIT.md UPGRADE-NOTES.md QA-REPORT.md

@@ -1,0 +1,718 @@
+{
+  "description": "RouterSploit 2026 fingerprint signatures. Each signature: id, vendor, weight (points per matched pattern), model_pattern / firmware_pattern (regex, capture group 1 = value, searched across all observation text), patterns {field: [regex, ...]} where field is one of header, title, body, banner, tls, upnp, snmp, favicon. All regexes are case-insensitive. Add entries freely; invalid regexes are skipped at load time, never fatal.",
+  "signatures": [
+    {
+      "firmware_pattern": "firmware[^0-9]{0,20}([0-9]+(?:\\.[0-9]+){1,3}[\\w.-]*)",
+      "id": "tplink-archer",
+      "model_pattern": "(Archer\\s?[A-Z]{1,3}\\d{1,4}[A-Z0-9-]*)",
+      "patterns": {
+        "body": [
+          "tp-?link",
+          "tplinkwifi\\.net",
+          "archer\\s?[a-z]{1,3}\\d"
+        ],
+        "header": [
+          "tp-?link"
+        ],
+        "title": [
+          "tp-?link",
+          "archer"
+        ]
+      },
+      "vendor": "TP-Link",
+      "weight": 2.0
+    },
+    {
+      "id": "tplink-legacy",
+      "model_pattern": "(TL-[A-Z]{2}\\d{3,4}[A-Z0-9-]*)",
+      "patterns": {
+        "body": [
+          "tl-[a-z]{2}\\d{3}"
+        ],
+        "snmp": [
+          "tp-?link"
+        ],
+        "title": [
+          "tl-[a-z]{2}\\d"
+        ],
+        "upnp": [
+          "tp-?link"
+        ]
+      },
+      "vendor": "TP-Link",
+      "weight": 2.0
+    },
+    {
+      "id": "tplink-deco",
+      "model_pattern": "(Deco\\s?[A-Z]\\d{1,2}[A-Z0-9-]*)",
+      "patterns": {
+        "body": [
+          "deco\\s?[a-z]\\d",
+          "tp-?link deco"
+        ],
+        "title": [
+          "deco"
+        ]
+      },
+      "vendor": "TP-Link",
+      "weight": 2.0
+    },
+    {
+      "firmware_pattern": "firmware[^0-9]{0,20}(V?[0-9]+(?:\\.[0-9]+){1,3}[\\w.-]*)",
+      "id": "netgear",
+      "model_pattern": "((?:Nighthawk\\s?)?(?:RAX|WNR|WNDR|XR|RS|R|D)\\d{2,4}[A-Z0-9-]*)",
+      "patterns": {
+        "body": [
+          "netgear",
+          "routerlogin\\.net",
+          "nighthawk"
+        ],
+        "header": [
+          "netgear"
+        ],
+        "snmp": [
+          "netgear"
+        ],
+        "title": [
+          "netgear",
+          "nighthawk"
+        ],
+        "upnp": [
+          "netgear"
+        ]
+      },
+      "vendor": "Netgear",
+      "weight": 2.0
+    },
+    {
+      "firmware_pattern": "firmware[^0-9]{0,20}([0-9]+(?:\\.[0-9]+){1,3}[\\w.-]*)",
+      "id": "dlink",
+      "model_pattern": "((?:DIR|DSL|DAP|DWR)-\\d{3,4}[A-Z0-9-]*)",
+      "patterns": {
+        "body": [
+          "d-?link",
+          "dlinkrouter",
+          "dir-\\d{3}"
+        ],
+        "header": [
+          "d-?link"
+        ],
+        "snmp": [
+          "d-?link"
+        ],
+        "title": [
+          "d-?link",
+          "dir-\\d"
+        ],
+        "upnp": [
+          "d-?link"
+        ]
+      },
+      "vendor": "D-Link",
+      "weight": 2.0
+    },
+    {
+      "firmware_pattern": "firmware[^0-9]{0,20}([0-9]+(?:\\.[0-9]+){2,3}[\\w.-]*)",
+      "id": "asus",
+      "model_pattern": "((?:RT|GT|DSL|TUF)-[A-Z]{2}\\d{2,4}[A-Z0-9+\\-]*)",
+      "patterns": {
+        "body": [
+          "asuswrt",
+          "asus router",
+          "router\\.asus\\.com"
+        ],
+        "header": [
+          "asus"
+        ],
+        "snmp": [
+          "asus"
+        ],
+        "title": [
+          "asus",
+          "rt-[a-z]{2}\\d"
+        ],
+        "upnp": [
+          "asus"
+        ]
+      },
+      "vendor": "ASUS",
+      "weight": 2.0
+    },
+    {
+      "id": "zyxel",
+      "model_pattern": "((?:VMG|EMG|NBG|XMG|GS|USG)\\d{3,4}[A-Z0-9-]*)",
+      "patterns": {
+        "body": [
+          "zyxel",
+          "vmg\\d{4}"
+        ],
+        "header": [
+          "zyxel"
+        ],
+        "snmp": [
+          "zyxel"
+        ],
+        "title": [
+          "zyxel"
+        ],
+        "upnp": [
+          "zyxel"
+        ]
+      },
+      "vendor": "Zyxel",
+      "weight": 2.0
+    },
+    {
+      "firmware_pattern": "routeros\\s+v?([0-9]+(?:\\.[0-9]+){1,2}[\\w.-]*)",
+      "id": "mikrotik-routeros",
+      "model_pattern": "((?:RB|hAP|CRS|CCR|CSS|wAP|mAP|LtAP)[A-Za-z0-9+\\-]*)",
+      "patterns": {
+        "banner": [
+          "mikrotik",
+          "routeros"
+        ],
+        "body": [
+          "mikrotik",
+          "routeros"
+        ],
+        "snmp": [
+          "routeros",
+          "mikrotik"
+        ],
+        "title": [
+          "routeros",
+          "mikrotik"
+        ],
+        "upnp": [
+          "mikrotik"
+        ]
+      },
+      "vendor": "MikroTik",
+      "weight": 2.5
+    },
+    {
+      "firmware_pattern": "ios[^0-9]{0,30}version\\s+([0-9]+(?:\\.[0-9]+){1,3}[\\w().-]*)",
+      "id": "cisco-ios",
+      "model_pattern": "((?:Catalyst|ISR|ASR|RV|C)\\d{3,4}[A-Z0-9-]*)",
+      "patterns": {
+        "banner": [
+          "cisco ios",
+          "cisco systems"
+        ],
+        "body": [
+          "cisco systems"
+        ],
+        "snmp": [
+          "cisco ios",
+          "cisco systems"
+        ],
+        "title": [
+          "cisco"
+        ]
+      },
+      "vendor": "Cisco",
+      "weight": 2.5
+    },
+    {
+      "id": "cisco-small-business",
+      "model_pattern": "((?:RV\\d{3}|WAP\\d{3}|CBS\\d{3})[A-Z0-9-]*)",
+      "patterns": {
+        "body": [
+          "cisco rv\\d"
+        ],
+        "title": [
+          "cisco rv",
+          "cisco small business"
+        ],
+        "upnp": [
+          "cisco"
+        ]
+      },
+      "vendor": "Cisco",
+      "weight": 2.0
+    },
+    {
+      "id": "linksys",
+      "model_pattern": "((?:WRT|EA|MR|MX|E)\\d{3,4}[A-Z0-9-]*)",
+      "patterns": {
+        "body": [
+          "linksys",
+          "linksys smart wi-?fi"
+        ],
+        "header": [
+          "linksys"
+        ],
+        "snmp": [
+          "linksys"
+        ],
+        "title": [
+          "linksys",
+          "wrt\\d"
+        ],
+        "upnp": [
+          "linksys"
+        ]
+      },
+      "vendor": "Linksys",
+      "weight": 2.0
+    },
+    {
+      "id": "tenda",
+      "model_pattern": "((?:AC|FH|F|W|RX|TX)\\d{1,2}[A-Z0-9-]*)",
+      "patterns": {
+        "body": [
+          "tenda",
+          "tendawifi\\.com"
+        ],
+        "header": [
+          "tenda"
+        ],
+        "title": [
+          "tenda"
+        ],
+        "upnp": [
+          "tenda"
+        ]
+      },
+      "vendor": "Tenda",
+      "weight": 2.0
+    },
+    {
+      "firmware_pattern": "software version[^0-9]{0,20}([0-9]+(?:\\.[0-9]+){1,3}[\\w.-]*)",
+      "id": "huawei",
+      "model_pattern": "((?:HG|EG|WS|AX|B)\\d{1,4}[A-Z0-9-]*)",
+      "patterns": {
+        "banner": [
+          "huawei versatile routing platform",
+          "huawei"
+        ],
+        "body": [
+          "huawei",
+          "hg\\d{4}"
+        ],
+        "header": [
+          "huawei"
+        ],
+        "snmp": [
+          "huawei"
+        ],
+        "title": [
+          "huawei"
+        ],
+        "upnp": [
+          "huawei"
+        ]
+      },
+      "vendor": "Huawei",
+      "weight": 2.0
+    },
+    {
+      "id": "zte",
+      "model_pattern": "((?:ZXHN|F|H)\\d{3,4}[A-Z0-9-]*)",
+      "patterns": {
+        "body": [
+          "zte corporation",
+          "zxhn"
+        ],
+        "header": [
+          "zte"
+        ],
+        "title": [
+          "zte",
+          "zxhn"
+        ],
+        "upnp": [
+          "zte"
+        ]
+      },
+      "vendor": "ZTE",
+      "weight": 2.0
+    },
+    {
+      "id": "ubiquiti-unifi",
+      "model_pattern": "((?:UDM|USG|UAP|U6|UCK)[A-Z0-9-]*)",
+      "patterns": {
+        "body": [
+          "unifi",
+          "ubiquiti networks",
+          "ui\\.com"
+        ],
+        "header": [
+          "ubiquiti"
+        ],
+        "snmp": [
+          "ubiquiti"
+        ],
+        "title": [
+          "unifi",
+          "ubiquiti"
+        ]
+      },
+      "vendor": "Ubiquiti",
+      "weight": 2.0
+    },
+    {
+      "id": "ubiquiti-edgeos",
+      "model_pattern": "((?:EdgeRouter|ER|EP)-?[A-Z0-9-]*)",
+      "patterns": {
+        "banner": [
+          "edgeos",
+          "ubnt"
+        ],
+        "body": [
+          "edgeos"
+        ],
+        "snmp": [
+          "edgeos"
+        ],
+        "title": [
+          "edgeos",
+          "edgerouter"
+        ]
+      },
+      "vendor": "Ubiquiti",
+      "weight": 2.5
+    },
+    {
+      "firmware_pattern": "fritz!os\\s+([0-9]+(?:\\.[0-9]+){1,2})",
+      "id": "avm-fritzbox",
+      "model_pattern": "(FRITZ!Box\\s?\\d{4}[A-Z0-9 ]*)",
+      "patterns": {
+        "body": [
+          "fritz!box",
+          "avm gmbh",
+          "fritz\\.box"
+        ],
+        "header": [
+          "fritz!box",
+          "avm"
+        ],
+        "title": [
+          "fritz!box"
+        ],
+        "upnp": [
+          "fritz!box",
+          "avm"
+        ]
+      },
+      "vendor": "AVM",
+      "weight": 2.5
+    },
+    {
+      "id": "arris",
+      "model_pattern": "((?:TG|SB|NV|DG)\\d{3,4}[A-Z0-9-]*)",
+      "patterns": {
+        "body": [
+          "arris",
+          "surfboard"
+        ],
+        "snmp": [
+          "arris"
+        ],
+        "title": [
+          "arris",
+          "surfboard"
+        ],
+        "upnp": [
+          "arris"
+        ]
+      },
+      "vendor": "Arris",
+      "weight": 2.0
+    },
+    {
+      "id": "technicolor",
+      "model_pattern": "((?:TG|DGA|CGA)\\d{3,4}[A-Z0-9-]*)",
+      "patterns": {
+        "body": [
+          "technicolor"
+        ],
+        "header": [
+          "technicolor"
+        ],
+        "snmp": [
+          "technicolor"
+        ],
+        "title": [
+          "technicolor"
+        ],
+        "upnp": [
+          "technicolor"
+        ]
+      },
+      "vendor": "Technicolor",
+      "weight": 2.0
+    },
+    {
+      "id": "sagemcom",
+      "model_pattern": "((?:F@st|FAST)\\s?\\d{3,4}[A-Z0-9-]*)",
+      "patterns": {
+        "body": [
+          "sagemcom"
+        ],
+        "header": [
+          "sagemcom"
+        ],
+        "title": [
+          "sagemcom",
+          "f@st"
+        ],
+        "upnp": [
+          "sagemcom"
+        ]
+      },
+      "vendor": "Sagemcom",
+      "weight": 2.0
+    },
+    {
+      "id": "belkin",
+      "model_pattern": "((?:F9K|F7D|F5D)\\d{3,4}[A-Z0-9-]*)",
+      "patterns": {
+        "body": [
+          "belkin"
+        ],
+        "title": [
+          "belkin"
+        ],
+        "upnp": [
+          "belkin"
+        ]
+      },
+      "vendor": "Belkin",
+      "weight": 2.0
+    },
+    {
+      "id": "buffalo",
+      "model_pattern": "((?:WZR|WHR|WCR|WSR)-[A-Z0-9-]+)",
+      "patterns": {
+        "body": [
+          "buffalo inc",
+          "airstation"
+        ],
+        "header": [
+          "buffalo"
+        ],
+        "title": [
+          "buffalo",
+          "airStation"
+        ],
+        "upnp": [
+          "buffalo"
+        ]
+      },
+      "vendor": "Buffalo",
+      "weight": 2.0
+    },
+    {
+      "id": "xiaomi-miwifi",
+      "model_pattern": "((?:Mi\\s?Router|Redmi\\s?Router)\\s?[A-Z0-9]+)",
+      "patterns": {
+        "body": [
+          "miwifi",
+          "mirouter"
+        ],
+        "header": [
+          "miwifi",
+          "xiaomi"
+        ],
+        "title": [
+          "miwifi",
+          "xiaomi router",
+          "mi router"
+        ]
+      },
+      "vendor": "Xiaomi",
+      "weight": 2.0
+    },
+    {
+      "firmware_pattern": "openwrt\\s+([0-9]+(?:\\.[0-9]+){1,2}[\\w.-]*)",
+      "id": "openwrt",
+      "model_pattern": null,
+      "patterns": {
+        "banner": [
+          "openwrt",
+          "busybox"
+        ],
+        "body": [
+          "openwrt",
+          "luci"
+        ],
+        "snmp": [
+          "openwrt"
+        ],
+        "title": [
+          "openwrt",
+          "luci"
+        ]
+      },
+      "vendor": "OpenWrt",
+      "weight": 2.5
+    },
+    {
+      "firmware_pattern": "dd-wrt[^0-9]{0,20}v?([0-9]+(?:\\.[0-9]+){1,2}[\\w.-]*)",
+      "id": "ddwrt",
+      "model_pattern": null,
+      "patterns": {
+        "banner": [
+          "dd-wrt"
+        ],
+        "body": [
+          "dd-wrt"
+        ],
+        "title": [
+          "dd-wrt"
+        ]
+      },
+      "vendor": "DD-WRT",
+      "weight": 2.5
+    },
+    {
+      "firmware_pattern": "fortios\\s+v?([0-9]+(?:\\.[0-9]+){1,3})",
+      "id": "fortinet-fortigate",
+      "model_pattern": "(FortiGate[- ]?\\d{2,4}[A-Z0-9-]*)",
+      "patterns": {
+        "banner": [
+          "fortigate",
+          "fortinet"
+        ],
+        "body": [
+          "fortigate",
+          "fortios"
+        ],
+        "snmp": [
+          "fortigate"
+        ],
+        "title": [
+          "fortigate",
+          "fortinet"
+        ]
+      },
+      "vendor": "Fortinet",
+      "weight": 2.5
+    },
+    {
+      "id": "hikvision",
+      "model_pattern": "((?:DS|iDS)-[A-Z0-9-]+)",
+      "patterns": {
+        "banner": [
+          "hikvision"
+        ],
+        "body": [
+          "hikvision",
+          "ds-2cd"
+        ],
+        "header": [
+          "hikvision",
+          "app-webs"
+        ],
+        "title": [
+          "hikvision"
+        ]
+      },
+      "vendor": "Hikvision",
+      "weight": 2.0
+    },
+    {
+      "id": "dahua",
+      "model_pattern": "((?:DH|IPC|DHI)-[A-Z0-9-]+)",
+      "patterns": {
+        "banner": [
+          "dahua"
+        ],
+        "body": [
+          "dahua"
+        ],
+        "header": [
+          "dahua"
+        ],
+        "title": [
+          "dahua",
+          "web service"
+        ]
+      },
+      "vendor": "Dahua",
+      "weight": 2.0
+    },
+    {
+      "id": "synology",
+      "model_pattern": "((?:DS|RS|RT|MR)\\d{3,4}[A-Z0-9+\\-]*)",
+      "patterns": {
+        "body": [
+          "synology",
+          "diskstation manager"
+        ],
+        "header": [
+          "synology"
+        ],
+        "snmp": [
+          "synology"
+        ],
+        "title": [
+          "synology",
+          "diskstation"
+        ]
+      },
+      "vendor": "Synology",
+      "weight": 2.0
+    },
+    {
+      "firmware_pattern": "junos[^0-9]{0,20}([0-9]+(?:\\.[0-9]+){1,3}[\\w.-]*)",
+      "id": "juniper-junos",
+      "model_pattern": "((?:SRX|EX|MX|QFX)\\d{3,4}[A-Z0-9-]*)",
+      "patterns": {
+        "banner": [
+          "junos",
+          "juniper networks"
+        ],
+        "body": [
+          "juniper networks"
+        ],
+        "snmp": [
+          "junos",
+          "juniper"
+        ],
+        "title": [
+          "juniper"
+        ]
+      },
+      "vendor": "Juniper",
+      "weight": 2.5
+    },
+    {
+      "id": "grandstream",
+      "model_pattern": "((?:GWN|HT|GRP|GXV)\\d{3,4}[A-Z0-9-]*)",
+      "patterns": {
+        "body": [
+          "grandstream"
+        ],
+        "header": [
+          "grandstream"
+        ],
+        "title": [
+          "grandstream",
+          "gwn"
+        ],
+        "upnp": [
+          "grandstream"
+        ]
+      },
+      "vendor": "Grandstream",
+      "weight": 2.0
+    },
+    {
+      "id": "generic-boa-httpd",
+      "model_pattern": null,
+      "patterns": {
+        "body": [
+          "boa web server"
+        ],
+        "header": [
+          "boa/"
+        ]
+      },
+      "vendor": null,
+      "weight": 0.5
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,15 @@
+services:
+  routersploit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: routersploit:3.5.0
+    container_name: routersploit
+    environment:
+      PYTHONUNBUFFERED: "1"
+    stdin_open: true
+    tty: true
+    # Interactive shell (default ENTRYPOINT). For JSON/MCP use:
+    #   docker compose run --rm routersploit list --json
+    #   docker compose run --rm routersploit mcp
+    command: []

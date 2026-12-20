@@ -1,0 +1,11 @@
+# Development / test dependencies.
+# NOTE: the old `git+git://github.com/threat9/threat9-test-bed` dependency was
+# removed: the git:// protocol is disabled by GitHub and the package is
+# unmaintained. Tests that need threat9_test_bed fixtures (most of tests/,
+# via tests/conftest.py) will not run until that harness is ported/vendored.
+# CI therefore runs a --noconftest subset that needs no test-bed.
+-r requirements.txt
+pytest>=8,<9
+pytest-xdist>=3.5,<4
+ruff>=0.6,<1
+flask>=3.0,<4
