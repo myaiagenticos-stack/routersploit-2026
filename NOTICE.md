@@ -61,3 +61,13 @@ present.
 
 Use only on systems and networks you own or are explicitly authorized in
 writing to test. See README.md.
+
+## Upstream license commentary (moved from LICENSE for SPDX detection)
+
+The above licensing was taken from the BSD licensing and is applied to
+RouterSploit Framework as well. Note that the RouterSploit Framework is
+provided as is, and is a royalty free open-source application. Feel free to
+modify, use, change, market, do whatever you want with it as long as you
+give the appropriate credit. (Threat9, original LICENSE trailing note —
+moved here verbatim in substance so GitHub detects BSD-3-Clause; the
+license text itself is unchanged.)

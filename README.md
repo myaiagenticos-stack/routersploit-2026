@@ -1,5 +1,12 @@
 # RouterSploit — Exploitation Framework for Embedded Devices
 
+[![Release](https://img.shields.io/github/v/release/myaiagenticos-stack/routersploit-2026?color=16A34A&labelColor=07120D)](https://github.com/myaiagenticos-stack/routersploit-2026/releases/latest) [![Stars](https://img.shields.io/github/stars/myaiagenticos-stack/routersploit-2026?color=16A34A&labelColor=07120D)](https://github.com/myaiagenticos-stack/routersploit-2026/stargazers) [![License](https://img.shields.io/github/license/myaiagenticos-stack/routersploit-2026?color=16A34A&labelColor=07120D)](LICENSE) [![CI](https://github.com/myaiagenticos-stack/routersploit-2026/actions/workflows/ci.yml/badge.svg)](https://github.com/myaiagenticos-stack/routersploit-2026/actions/workflows/ci.yml)
+
+![RouterSploit 2026 demo](docs/demo.png)
+
+⬇️ [Download v3.6.0 zip](https://github.com/myaiagenticos-stack/routersploit-2026/releases/latest) → unzip → `pipx install .` (Python 3.11-3.13)
+
+
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: BSD-3-Clause](https://img.shields.io/badge/License-BSD--3--Clause-green.svg)](LICENSE)
 
@@ -223,3 +230,8 @@ BSD-3-Clause — see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
 Original framework by [Threat9](https://www.threat9.com); interactive-shell
 lineage via [Riposte](https://github.com/fwkz/riposte). Community:
 [Embedded Exploitation Discord](https://discord.gg/UCXARN2vBx).
+---
+## 🧬 MirzaCyberHub Ecosystem
+[GRIM](https://github.com/myaiagenticos-stack/grim) · [GRIM Network](https://github.com/myaiagenticos-stack/grim-network) · [Binary Triage](https://github.com/myaiagenticos-stack/binary-triage) · [RouterSploit 2026](https://github.com/myaiagenticos-stack/routersploit-2026) · [GRIM OSINT Hunter](https://github.com/myaiagenticos-stack/grim-osint-hunter) · [👤 Profile](https://github.com/myaiagenticos-stack)
+
+⭐ If this tool helps you, a star helps other researchers find it.
